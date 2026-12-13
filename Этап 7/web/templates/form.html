@@ -1,0 +1,42 @@
+{{define "content"}}
+<h1>Добавить трату</h1>
+
+{{if .Error}}
+<div class="popup-overlay" id="popup">
+    <div class="popup">
+        <p>{{.Error}}</p>
+        <button type="button" onclick="document.getElementById('popup').remove()">OK</button>
+    </div>
+</div>
+{{end}}
+
+<form method="POST" action="/expenses/new">
+    <p>
+        <label>Сумма:
+            <input type="number" name="amount" step="0.01" min="0.01" required value="{{if .Amount}}{{.Amount}}{{end}}"
+                oninvalid="this.setCustomValidity('Сумма должна быть больше 0')" oninput="this.setCustomValidity('')">
+        </label>
+    </p>
+    <p>
+        <label>Описание:
+            <input type="text" name="description" required maxlength="200" pattern=".*\S.*" value="{{.Description}}"
+                oninvalid="this.setCustomValidity('Введите описание траты')" oninput="this.setCustomValidity('')">
+        </label>
+    </p>
+    <p>
+        <label>Дата:
+            <input type="date" name="date" required value="{{.Date}}">
+        </label>
+    </p>
+    <p>
+        <label>Категория:
+            <select name="category_id" required>
+                {{range .Categories}}
+                <option value="{{.ID}}" {{if eq .ID $.CategoryID}}selected{{end}}>{{.Name}}</option>
+                {{end}}
+            </select>
+        </label>
+    </p>
+    <button type="submit">Добавить</button>
+</form>
+{{end}}
